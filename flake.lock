@@ -2,11 +2,11 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1791487292,
-        "narHash": "sha256-tqM7xDEsaeK1p6VvRygeZ9LkQRpUUkbRT02BHv6hnTM=",
+        "lastModified": 1795371335,
+        "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "8edc0c72e3a38faf5434e40d1f19431125fe4b30",
+        "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
         "type": "github"
       },
       "original": {
@@ -19,16 +19,16 @@
     "rift-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1791345091,
-        "narHash": "sha256-MuXUyQ0b4v66yPwrfefCHaYGL7zo9hg1QJq4ve0kFCQ=",
+        "lastModified": 1795313908,
+        "narHash": "sha256-tX0BgpF9K24Q71WFZO/OhqT/S4o0u7GeBdaWXbhkb90=",
         "owner": "acsandmann",
         "repo": "rift",
-        "rev": "cf84836a43e7b0ca9d8fb48dd92c353212ef4b87",
+        "rev": "f13c2513ed96c081e727b6b7d1294b3bdc368f93",
         "type": "github"
       },
       "original": {
         "owner": "acsandmann",
-        "ref": "v0.6.9",
+        "ref": "v0.8.6",
         "repo": "rift",
         "type": "github"
       }
@@ -36,11 +36,11 @@
     "rift-src-unstable": {
       "flake": false,
       "locked": {
-        "lastModified": 1791950054,
-        "narHash": "sha256-Hjr+0vNAplG1yMcxSKSKTN1wO5YOEJov4CvHCzuioRY=",
+        "lastModified": 1795406537,
+        "narHash": "sha256-3/hIIJV9Y0XQCpfVR4x92rmO2tfFTGUcGDKeRAOTSSU=",
         "owner": "acsandmann",
         "repo": "rift",
-        "rev": "f8f80e0e86272cd753141d0f28c36d3656bb3078",
+        "rev": "d8b83aba306df15f49583c091ab1a6c117e78359",
         "type": "github"
       },
       "original": {
