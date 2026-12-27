@@ -1,0 +1,72 @@
+name: Update Rift
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency: update-rift
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Check upstream release
+        id: release
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          release = json.loads(subprocess.check_output(
+              ["gh", "api", "repos/acsandmann/rift/releases/latest"]
+          ))
+          tag = release["tag_name"]
+          if release["draft"] or release["prerelease"] or not re.fullmatch(r"v\d+\.\d+\.\d+", tag):
+              raise SystemExit(f"Unexpected stable release: {tag}")
+          version = tag[1:]
+          path = Path("release.nix")
+          text = path.read_text()
+          current, = re.findall(r'^  version = "(\d+\.\d+\.\d+)";$', text, re.M)
+          if tuple(map(int, version.split("."))) <= tuple(map(int, current.split("."))):
+              print(f"Already packaged: {current}")
+              raise SystemExit(0)
+
+          filename = f"rift-app-universal-macos-{version}.tar.gz"
+          asset, = (item for item in release["assets"] if item["name"] == filename)
+          digest = asset.get("digest") or ""
+          if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+              raise SystemExit(f"No valid SHA-256 for {filename}")
+          sri = "sha256-" + base64.b64encode(bytes.fromhex(digest[7:])).decode()
+          text = text.replace(f'  version = "{current}";', f'  version = "{version}";', 1)
+          text, count = re.subn(r'^    hash = "sha256-[^"]+";$', f'    hash = "{sri}";', text, flags=re.M)
+          if count != 1:
+              raise SystemExit("Expected one archive hash in release.nix")
+          path.write_text(text)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"version={version}", file=output)
+
+      - name: Open or update pull request
+        if: steps.release.outputs.version != ''
+        uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7
+        with:
+          branch: automation/update-rift
+          add-paths: release.nix
+          commit-message: "rift: update to ${{ steps.release.outputs.version }}"
+          title: "rift: update to ${{ steps.release.outputs.version }}"
+          body: "Update the signed app archive and SHA-256 from [the upstream release](https://github.com/acsandmann/rift/releases/tag/v${{ steps.release.outputs.version }})."
