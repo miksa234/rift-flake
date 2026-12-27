@@ -1,26 +1,12 @@
 {
   description = "Nix package and nix-darwin module for Rift";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-
-    rift-src = {
-      url = "github:acsandmann/rift/v0.9.1";
-      flake = false;
-    };
-
-    rift-src-unstable = {
-      url = "github:acsandmann/rift";
-      flake = false;
-    };
-  };
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
   outputs =
     {
       self,
       nixpkgs,
-      rift-src,
-      rift-src-unstable,
     }:
     let
       systems = [ "aarch64-darwin" ];
@@ -28,39 +14,25 @@
     in
     {
       packages = forAllSystems (
-      system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        rift = pkgs.callPackage ./package.nix {
-          inherit rift-src;
-          version = "0.9.1";
-        };
-        riftUnstable = pkgs.callPackage ./package.nix {
-          rift-src = rift-src-unstable;
-          version = "unstable";
-        };
-      in
-      {
-        inherit rift riftUnstable;
-        default = rift;
-      }
-    );
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          rift = pkgs.callPackage ./release.nix { };
+        in
+        {
+          inherit rift;
+          default = rift;
+        }
+      );
 
-    checks = forAllSystems (system: {
-      inherit (self.packages.${system}) rift riftUnstable;
-    });
+      checks = forAllSystems (system: {
+        inherit (self.packages.${system}) rift;
+      });
 
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
       overlays.default = final: _prev: {
-        rift = final.callPackage ./package.nix {
-          inherit rift-src;
-          version = "0.9.1";
-        };
-        riftUnstable = final.callPackage ./package.nix {
-          rift-src = rift-src-unstable;
-          version = "unstable";
-        };
+        rift = final.callPackage ./release.nix { };
       };
 
       darwinModules = {

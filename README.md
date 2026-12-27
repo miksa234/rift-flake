@@ -3,8 +3,8 @@
 Nix package and nix-darwin module for
 [Rift](https://github.com/acsandmann/rift).
 
-The default package follows the latest stable Rift release (currently v0.6.9).
-Also available is `riftUnstable` package follows the upstream default branch.
+The default package installs upstream's signed `Rift.app`, CLI, and default
+configuration from a pinned stable release.
 
 ## Usage
 
@@ -42,12 +42,6 @@ services.rift = {
 `config` and `configFile` are mutually exclusive.
 If neither is provided, the module uses Rift's upstream default configuration.
 
-The default package is the stable release. Newest upstream unstable is available through:
-
-```nix
-services.rift.package = inputs.rift.packages.${pkgs.stdenv.hostPlatform.system}.riftUnstable;
-```
-
 The module starts Rift as a user launchd agent. `serviceConfig` is merged over
 the defaults and provides direct access to launchd, including
 `ProgramArguments`:
@@ -61,6 +55,14 @@ services.rift.serviceConfig = {
 ```
 
 The module does not invoke a shell or load shell environment files by default.
+`bin/rift` points into `Applications/Rift.app`. The stable package preserves
+upstream's signature and bundle ID (`git.acsandmann.rift`). When migrating from
+the flake's ad-hoc bundle (`io.github.miksa234.rift`), expect to approve the
+official app once under System & App Protection Override on macOS 27.3.
+For Accessibility, launch Rift directly and use
+`serviceConfig.EnvironmentVariables` for variables needed by shortcuts;
+a shell prefix can cause macOS to attribute permission to the shell.
+
 For a generic launcher or environment wrapper, prepend arguments with
 `launchPrefix`. The module still appends the Rift executable and the generated
 or supplied configuration path:

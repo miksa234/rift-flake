@@ -16,44 +16,9 @@
         "type": "github"
       }
     },
-    "rift-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797219748,
-        "narHash": "sha256-4r1WSsI16u58+9XHuS/JkMiaUIsK4DQb9c0WVzqk9So=",
-        "owner": "acsandmann",
-        "repo": "rift",
-        "rev": "3be5dfd7915f9123fdd565e3205c9f8746e62305",
-        "type": "github"
-      },
-      "original": {
-        "owner": "acsandmann",
-        "ref": "v0.9.1",
-        "repo": "rift",
-        "type": "github"
-      }
-    },
-    "rift-src-unstable": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1797376557,
-        "narHash": "sha256-6O3UJ+lRmy8Jnkd8QUlkhzjEz/CrRTlr8ZPhXinAXuk=",
-        "owner": "acsandmann",
-        "repo": "rift",
-        "rev": "ed3135a5435a5d48e32b2f81b3f1c7b210722b09",
-        "type": "github"
-      },
-      "original": {
-        "owner": "acsandmann",
-        "repo": "rift",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
-        "rift-src": "rift-src",
-        "rift-src-unstable": "rift-src-unstable"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
