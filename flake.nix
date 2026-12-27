@@ -17,7 +17,7 @@
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-          rift = pkgs.callPackage ./release.nix { };
+          rift = pkgs.callPackage ./modules/release.nix { };
         in
         {
           inherit rift;
@@ -32,7 +32,7 @@
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
       overlays.default = final: _prev: {
-        rift = final.callPackage ./release.nix { };
+        rift = final.callPackage ./modules/release.nix { };
       };
 
       darwinModules = {
