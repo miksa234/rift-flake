@@ -5,10 +5,10 @@
 }:
 
 let
-  version = "0.9.5";
+  version = "0.9.7";
   archive = fetchurl {
     url = "https://github.com/acsandmann/rift/releases/download/v${version}/rift-app-universal-macos-${version}.tar.gz";
-    hash = "sha256-vsg529u1zJghbqU3EmtLoRtZY3WU/ZP3EOLMFupdAZA=";
+    hash = "sha256-3Zi5dpvA30XVtLSyx8AhORBT0WR8rRlkS24T1VQNnp4=";
   };
 in
 runCommand "rift-${version}"
